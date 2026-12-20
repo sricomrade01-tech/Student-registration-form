@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color:lightblue;
+            font-family: Arial;
+        }
+            h1{
+                color:red;
+                text-align:center;
+                font-family:Arial;
+            }
+                input{
+                    padding:10px;
+                    margin:10px;
+                    border-radius:5px;
+                    font-family:Arial;
+                }
+                    button{
+                        background-color:green;
+                        color:white;
+                        padding:10px 20px;
+                        border:none;
+                        margin:10px;
+                        border-radius:2px;
+                        font-family:Arial;
+                    }
+                         button:hover{
+                         background-color: darkgreen;
+                         cursor:pointer;
+                        }
+                        form{
+                            background-color: white;
+                            padding:20px;
+                            max-width: 400px;
+                            margin:30px auto;
+                            border-radius:10px;
+                            box-shadow: 0 0 10px gray;
+                        }
+                        select,
+                        textarea{
+                            padding:10px;
+                            margin:10px;
+                            border-radius:5px;
+                            font-family:Arial;
+                        }
+                        input:focus,
+                        select:focus,
+                        textarea:focus{
+                            border:2px solid green;
+                            outline:none;
+                        }
+                        textarea{
+                            vertical-align:top;
+                        }
+                        label{
+                            display:block;
+                            margin-bottom:5px;
+                        }
+                        input, select, textarea {
+                            width:100%;
+                            box-sizing:border-box;
+                         }
+                         input[type="radio"],
+                         input[type="checkbox"] {
+                            width:auto !important;
+                         }
+ </style>                        
+</head>
+<body>
+<h1>Student Registration Form</h1>
+<form id="myForm">
+<label>Name</label>
+<input type="text" id="name" placeholder="enter your Name" required>
+<label>Email</label>
+<input type="email" placeholder="enter your Email" required>
+<label>Phone number</label>
+<input type="tel" id="phone" pattern="[0-9]{10}" title="Enter your 10 digit phone number" placeholder="enter your Phone number" required>
+<label>Gender</label>
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female
+<label>Course</label>
+<select required>
+    <option value="">--select course--</option>"
+    <option value="bsc">BSc</option>
+    <option value="bca">BCA</option>
+    <option value="bcom">BCOM</option>
+</select>
+<label>Address</label>
+<textarea rows="4" placeholder="Enter your Address" required></textarea>
+<label>Password</label>
+<input type="password" id="Password" placeholder="Enter your Password" required>
+<label>Confirm Password</label>
+<input type="password" id="Confirm" placeholder="Confirm your Password" required>
+<input type="checkbox" id="showPass" onclick="togglePassword()">Show Password
+<button type="submit">Submit</button>
+</form>
+<script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        let name = document.getElementById("name").value;
+        let password = document.getElementById("Password").value;
+        let confirm = document.getElementById("Confirm").value;
+        if (password !==confirm) {
+            alert("passwords do not match");
+            return;
+        }
+        alert("Welcome " + name + ",Registration successful!");
+    });
+         function togglePassword() {
+         let pass = document.getElementById("Password");
+         let confirmPass = document.getElementById("Confirm");
+         let show = document.getElementById("showPass").checked;
+         pass.type =show ? "text" :"password";
+         confirmPass.type = show ? "text" : "password";
+         }
+</script>
+</body>
+</html>
